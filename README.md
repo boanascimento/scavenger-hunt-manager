@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gincana de Acampamento
 
-## Getting Started
+Plataforma mobile-first para gestão de gincanas em acampamentos. Desenvolvida como PWA (Progressive Web App), funciona mesmo em ambientes com conectividade instável.
 
-First, run the development server:
+## Foco do Projeto
+
+Este sistema resolve o problema de organizar e gerenciar gincanas em eventos de acampamento, onde o acesso à internet é limitado e os participantes usam seus próprios celulares. O foco principal é:
+
+- **Operação offline-first** — cache multi-camada (ISR no servidor + SWR no cliente) para funcionar com sinal fraco
+- **Experiência mobile nativa** — navegação por bottom bar, modo escuro, feedback tátil via Vibration API
+- **Gestão de equipes em tempo real** — pontuação, ranking, votação interna de liderança e desafios surpresa via QR Code
+- **Simplicidade de infraestrutura** — usa Google Sheets como banco de dados, sem necessidade de servidor dedicado
+- **Segurança leve sem senhas** — autenticação por token HMAC-SHA256 vinculado ao dispositivo
+
+## Funcionalidades
+
+- Cadastro de participantes por link de convite do evento
+- Dashboard personalizado por equipe (cores, saldo de pontos, mural)
+- Sistema de votação interna para liderança com critérios de desempate
+- Desafios surpresa com QR Code e trava de concorrência atômica
+- Painel administrativo com wizard de setup em 3 passos
+- Modo telão para projeção do ranking em tempo real
+- Sistema de perfis (Membro, Vice-Líder, Líder, ADM) com permissões granulares
+
+## Stack Tecnológica
+
+- **Framework:** Next.js 14+ (App Router) com TypeScript
+- **Estilização:** Tailwind CSS + Lucide Icons
+- **Persistência:** Google Sheets API v4 (Service Account JWT)
+- **Cache:** ISR (revalidação a cada 10min) + SWR (client-side)
+- **PWA:** Manifest, Service Worker, ícones adaptativos
+
+## Primeiros Passos
 
 ```bash
+# Instalar dependências
+npm install
+
+# Configurar variáveis de ambiente
+cp .env.example .env
+
+# Rodar em desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura de Dados
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O banco de dados é composto por abas no Google Sheets:
 
-## Learn More
+| Aba | Conteúdo |
+| --- | --- |
+| Eventos | Dados do evento (nome, slug, PIN, status) |
+| Equipes | Equipes com cores, líder e vice |
+| Usuarios | Participantes com role e device_uuid |
+| Jogos | Jogos/atividades com categorias e pontuações |
+| Pontuacoes_Log | Histórico de pontuações por equipe |
+| Votos | Registro de votação interna |
+| Desafios_Surpresa | Desafios QR com hash e controle de resgate |
 
-To learn more about Next.js, take a look at the following resources:
+## Licenca
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projeto privado.
